@@ -1,0 +1,24 @@
+.course-goal {
+  background-color: #a2d70e;
+  color: white;
+  padding: 30px;
+  margin: 20px 0;
+  text-align: center;
+  border-bottom: 3px solid violet;
+}
+ 
+.course-goal h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: crimson;
+  margin-bottom: 25px;
+}
+ 
+.course-goal p {
+  font-size: 18px;
+  color: navy;
+}
+
+.active-btn{
+  background-color: green;
+}

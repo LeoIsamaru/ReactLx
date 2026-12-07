@@ -1,0 +1,43 @@
+/* Estilo base para o botão "Delete" (fora do alerta) */
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #cccccc;
+  background-color: #e6e6e6;
+  color: #222222;
+  border-radius: 3px;
+}
+ 
+button:hover {
+  background-color: #d4d4d4;
+}
+ 
+/* Estilo da caixa de alerta */
+#alert {
+  margin: 2rem auto;
+  padding: 1.5rem;
+  max-width: 22rem;
+  text-align: center;
+  background-color: #59494b;
+  border: 2px solid #a64952;
+  color: #ffffff;
+  font-family: sans-serif;
+}
+ 
+/* Estilo específico para o botão "Proceed" (dentro do alerta) */
+#alert button {
+  margin-top: 0.5rem;
+  padding: 0.45rem 1.3rem;
+  border: none;
+  background-color: #4a0e17;
+  color: #f4e8ea;
+  border-radius: 4px;
+}
+ 
+#alert button:hover {
+  background-color: #63131f;
+}
+ 
+ 

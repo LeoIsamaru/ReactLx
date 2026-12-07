@@ -1,0 +1,65 @@
+//Leo e Mai com presentes...Zuki sem presentes para mostrar a mensagem de um responsável sem prendas atribuídas
+export const compradores= ["Leo", "Mai", "Zuki"];
+
+export const gifts = [
+  {
+    id: 1,
+    comprador: "Leo",
+    para: "Mai",
+    relacao: "Família",
+    produto: "Anel Elsa Peretti Open Heart",
+    preco: 500,
+    loja: "Tiffany & Co.",
+    mensagem: ":)",
+  },
+  {
+    id: 2,
+    comprador: "Mai",
+    para: "Leo",
+    relacao: "Família",
+    produto: "Segredo!",
+    preco: 9999999,
+    loja: "Segredo!!",
+    mensagem: "Segredo!!!",
+  },
+  {
+    id: 3,
+    comprador: "Leo",
+    para: "Zuki",
+    relacao: "Amigos",
+    produto: "Viagem para duas pessoas",
+    preco: 10000,
+    loja: "Top Travels",
+    mensagem: "A Nodoka tem um dos bilhetes, liga-lhe!",
+  },
+    {
+    id: 4,
+    comprador: "Mai",
+    para: "Nodoka",
+    relacao: "Família",
+    produto: "Viagem para duas pessoas",
+    preco: 10000,
+    loja: "Top Travels",
+    mensagem: "A Zuki tem um dos bilhetes, liga-lhe!",
+  },
+    {
+    id: 5,
+    comprador: "Leo",
+    para: "Rio",
+    relacao: "Amigos",
+    produto: "Gift Card Fnac",
+    preco: 1000,
+    loja: "FNAC",
+    mensagem: "Muitos livros e outros para escolheres!",
+  },
+    {
+    id: 6,
+    comprador: "Mai",
+    para: "Kaede",
+    relacao: "Família",
+    produto: "Ajuda em qualquer coisa!",
+    preco: 9999999,
+    loja: "Família",
+    mensagem: "Quando precisares de algo, diz!",
+    }
+];
