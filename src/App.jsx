@@ -11,6 +11,8 @@ import CourseDetail from "./pages/CourseDetail";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import XmasGiftsBuyer from "./pages/XmasGiftsBuyer";
 import XmasGiftsDetails from "./pages/XmasGiftsDetails";
+import RickandMorty from "./pages/RickandMorty";
+import Holidays from "./pages/Holidays";
 
 // #####################################################################
 // Gerir as rotas
@@ -25,7 +27,10 @@ const routes = createBrowserRouter([
       {path:"/courses", element: <CoursesList/>},
       {path:"/course-detail/:name", element: <CourseDetail/>},
       {path:'/xmasgiftsbuyer', element: <XmasGiftsBuyer/>},
-      {path:'/xmasgifts-detail/:id', element: <XmasGiftsDetails/>}
+      {path:'/xmasgifts-detail/:id', element: <XmasGiftsDetails/>},
+      {path:'/rickandmorty', element: <RickandMorty/>},
+      { path: "/Holidays", element: <Holidays /> }
+ 
 
       // path antigo abaixo
       // {path:'/xmasgifts-detail/:comprador', element: <XmasGiftsDetails/>}
