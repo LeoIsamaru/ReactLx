@@ -1,12 +1,42 @@
 import Places from "../components/places/Places"
 import { useState,useEffect } from "react";
-import { updatePlaces } from "../http";
+import { addPlace,updatePlaces } from "../http";
 
 export default function Holidays(){
 
 
     const [availablePlaces, setAvailablePlaces] =useState([]);
     const [userPlaces, setUserPlaces] = useState([]);
+
+
+async function registPlace(event) {
+  event.preventDefault();
+  const form = event.target;
+  const formData = new FormData(form);
+
+  const newPlace = {
+    id: crypto.randomUUID(),
+    title: formData.get("title"),
+    image: {
+      src: "no_photo_15484675.png",
+      alt: formData.get("title"),
+    },
+    lat: formData.get("lat"),
+    lon: formData.get("lon"),
+  };
+
+  try {
+    await addPlace(newPlace);
+    setAvailablePlaces((prev) => [newPlace, ...prev]); // aparece logo, sem refresh
+    form.reset();
+  // } catch (err) {
+  //   console.warn(err.message);
+  // }
+    setMessage({ text: resMessage, type: "success" });
+  } catch (err) {
+    setMessage({ text: err.message, type: "danger" });
+  }
+}
 
 
         //carregamento dos lugares disponíveis
@@ -76,8 +106,33 @@ function updateVisualUserPlaces(selectedPlace){
 
 
 
-    return <div>
-    <h6>Vamos de férias</h6>
+    return(
+    <div>
+        <h6>Vamos de férias</h6>
+
+<form onSubmit={registPlace} className="mb-4">
+  <h6>Adicionar novo lugar</h6>
+
+  <div className="mb-3">
+    <label htmlFor="title" className="form-label">Nome</label>
+    <input id="title" name="title" type="text" className="form-control" required />
+  </div>
+
+  <div className="mb-3">
+    <label htmlFor="lat" className="form-label">Latitude</label>
+    <input id="lat" name="lat" type="text" className="form-control" required />
+  </div>
+
+  <div className="mb-3">
+    <label htmlFor="lon" className="form-label">Longitude</label>
+    <input id="lon" name="lon" type="text" className="form-control" required />
+  </div>
+
+  <button type="submit" className="btn btn-primary">Adicionar</button>
+</form>
+
+
+
         <Places
         title="Lugares Escolhidos"
         fallbackText="Ainda não existem lugares escolhidos pelo user"
@@ -89,6 +144,6 @@ function updateVisualUserPlaces(selectedPlace){
         title="Lugares disponíveis para visitar"
         fallbackText="Não existem lugares disponíveis!"
         onSelectPlace={updateVisualUserPlaces}/>
-    </div>
+    </div>)
 }
  

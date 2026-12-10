@@ -75,6 +75,28 @@ app.post("/login", async (req, res) => {
   res.json(AuthUser);
 });
 
+// Adicionar place
+app.post("/create-place", async (req, res) => {
+  try {
+    const newPlace = req.body;
+
+    if (!newPlace.id || !newPlace.title) {
+      return res.status(400).json({ message: "Dados em falta" });
+    }
+
+    const fileContent = await fs.readFile("./data/places.json");
+    const places = JSON.parse(fileContent);
+
+    places.push(newPlace);
+
+    await fs.writeFile("./data/places.json", JSON.stringify(places, null, 2));
+    res.status(200).json({ message: "Local adicionado!" });
+  } catch (err) {
+    res.status(500).json({ message: "Erro ao guardar o local" });
+  }
+});
+
+
 // 404
 app.use((req, res, next) => {
   if (req.method === "OPTIONS") {
@@ -86,3 +108,4 @@ app.use((req, res, next) => {
 app.listen(3000, () => {
   console.log("Server running on http://localhost:3000/places");
 });
+

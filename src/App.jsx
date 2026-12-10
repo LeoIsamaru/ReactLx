@@ -13,6 +13,7 @@ import XmasGiftsBuyer from "./pages/XmasGiftsBuyer";
 import XmasGiftsDetails from "./pages/XmasGiftsDetails";
 import RickandMorty from "./pages/RickandMorty";
 import Holidays from "./pages/Holidays";
+import Signup from "./pages/auth/Signup";
 
 // #####################################################################
 // Gerir as rotas
@@ -29,8 +30,9 @@ const routes = createBrowserRouter([
       {path:'/xmasgiftsbuyer', element: <XmasGiftsBuyer/>},
       {path:'/xmasgifts-detail/:id', element: <XmasGiftsDetails/>},
       {path:'/rickandmorty', element: <RickandMorty/>},
-      { path: "/Holidays", element: <Holidays /> }
- 
+      { path: "/Holidays", element: <Holidays/> },
+      {path:'/registo', element: <Signup/>}
+
 
       // path antigo abaixo
       // {path:'/xmasgifts-detail/:comprador', element: <XmasGiftsDetails/>}
