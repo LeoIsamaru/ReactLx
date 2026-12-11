@@ -14,7 +14,9 @@ import XmasGiftsDetails from "./pages/XmasGiftsDetails";
 import RickandMorty from "./pages/RickandMorty";
 import Holidays from "./pages/Holidays";
 import Signup from "./pages/auth/Signup";
-
+import { AuthProvider } from "./contexts/AuthContext";
+import LoginPage from "./pages/auth/Login";
+import ProtectedRoute from "./components/layouts/ProtectedRoute";
 // #####################################################################
 // Gerir as rotas
 
@@ -24,14 +26,33 @@ const routes = createBrowserRouter([
     element: <FrontOffice/>,
     children: [
       { path: "/", element: <Homepage /> },
-      { path: "/content", element: <ContentPage /> },
-      {path:"/courses", element: <CoursesList/>},
+
+// logado com role student
+      {
+        element: <ProtectedRoute allowedRoles={["student"]} />,
+        children: [{ path: "/content", element: <ContentPage /> }],
+      },
+      // { path: "/content", element: <ContentPage /> },
+
+      // courses apenas visivel para users com login feito
+      {
+        element: <ProtectedRoute />,
+        children: [{ path: "/courses", element: <CoursesList /> }],
+      },
+
+      // {path:"/courses", element: <CoursesList/>},
       {path:"/course-detail/:name", element: <CourseDetail/>},
       {path:'/xmasgiftsbuyer', element: <XmasGiftsBuyer/>},
       {path:'/xmasgifts-detail/:id', element: <XmasGiftsDetails/>},
       {path:'/rickandmorty', element: <RickandMorty/>},
       { path: "/Holidays", element: <Holidays/> },
-      {path:'/registo', element: <Signup/>}
+      {path:'/registo', element: <Signup/>},
+      {path:'/login', element: <LoginPage/>},
+      { path: "/nao-autorizado", element: <LoginPage/> },
+
+
+
+
 
 
       // path antigo abaixo
@@ -48,14 +69,14 @@ const routes = createBrowserRouter([
 
 function App() {
 
-  const [count, setCount] = useState(0);
+  // const [count, setCount] = useState(0);
 
-
- 
-  return <RouterProvider router={routes}/>
- 
- 
-
+  return (
+    <AuthProvider>
+      <RouterProvider router={routes} />
+    </AuthProvider>
+  );
 }
 
 export default App;
+

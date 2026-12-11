@@ -4,7 +4,7 @@
     "email": "teste@mail.pt",
     "password": "teste@mail.pt",
     "termsAndConditions": true,
-    "role": "student"
+    "role": "teacher"
   },
   {
     "name": "teste2",
